@@ -24,6 +24,7 @@
 <script type="text/javascript" src="libs/jszip.min.js"></script>
 <script type="text/javascript" src="dist/pptxgen.js"></script>
 <script type="text/javascript" src="dist/pptxgen.bundle.js"></script>
+<script type="text/javascript" src="js/generate_uuid.js"></script>
 </head>
 <body>
 
@@ -42,21 +43,62 @@
         <h3>Client Output</h3>
       </div>
     </div>
-  </div>
+  </div> 
 
   <div class="container-fluid bkg-gallery">
     <div class="row">
       <div class="container bkg-white fg-black margin-bottom-30">
         <form class="" name="" id="" class="" method="" action="">
-          <div class="wrapper-slide" id="slide-output-ipi">
+          <div 
+            class="wrapper-slide" 
+            id="slide-output-ipi"
+            data-pptx-layout="LAYOUT_16x9"
+            data-pptx-filename="pptx_ipi_"
+          >
 
-            <div class="slide-item">
+            <div 
+              class="slide-master"
+              data-pptx-title="title_bkg"
+              data-pptx-bkgd-path="img/bkg_output_02.jpg"
+            ></div>
+
+            <div 
+              class="slide-master"
+              data-pptx-title="slogan_bkg"
+              data-pptx-bkgd-path="img/bkg_output_05.jpg"
+            ></div>
+
+            <div 
+              class="slide-master"
+              data-pptx-title="analysis_bkg"
+              data-pptx-bkgd-path="img/bkg_output_07.jpg"
+            ></div>
+
+            <div 
+              class="slide-master"
+              data-pptx-title="methodology_bkg"
+              data-pptx-bkgd-path="img/bkg_output_02_bnw.jpg"
+            ></div>
+
+            <div 
+              class="slide-master"
+              data-pptx-title="scienceart_bkg"
+              data-pptx-bkgd-path="img/bkg_output_01.jpg"
+            ></div>
+
+            <div 
+              class="slide-item"
+              data-pptx-master="title_bkg"
+            >
               <div class="content bkg-img" style="background-image:url('img/bkg_output_02.jpg');">
-                <img src="img/logo_um_largecropped.png" class="position-absolute" style="bottom: 0; right: 0; width: 40%; height: auto;">
+                <img class="position-absolute" src="img/logo_um_largecropped.png" style="bottom: 0; right: 0; width: 40%; height: auto;">
               </div>
             </div>
 
-            <div class="slide-item">
+            <div 
+              class="slide-item"
+              data-pptx-master="slogan_bkg"
+            >
               <div class="content bkg-img" style="background-image:url('img/bkg_output_05.jpg');">
 
                 <img class="position-absolute" src="img/logo_um_white.png" style="top: 25px; right: 30px; width: 30px; height: auto;">
@@ -93,7 +135,10 @@
               </div>
             </div>
 
-            <div class="slide-item">
+            <div 
+              class="slide-item"
+              data-pptx-master="analysis_bkg"
+            >
               <div class="content bkg-img" style="background-image:url('img/bkg_output_07.jpg');">
 
                 <div class="position-absolute" style="top: 50%; transform: translateY(-50%); left: 30px; right: 30px; color: #fff; font-size: 72px; font-weight: bold; text-align: center; text-transform: uppercase;">Influencer Analysis</div>
@@ -101,7 +146,10 @@
               </div>
             </div>
 
-            <div class="slide-item">
+            <div 
+              class="slide-item"
+              data-pptx-master="methodology_bkg"
+            >
               <div class="content bkg-img" style="background-image:url('img/bkg_output_02_bnw.jpg');">
 
                 <div class="position-absolute" style="top: 40px; background-color: #ed1c24; left: 80px; right: 80px; color: #fff; font-size: 21px; font-weight: bold; text-align: center; text-transform: uppercase;">Influencer Selection &amp; Methodology</div>
@@ -129,7 +177,10 @@
               </div>
             </div>
 
-            <div class="slide-item">
+            <div 
+              class="slide-item"
+              data-pptx-master="scienceart_bkg"
+            >
               <div class="content bkg-img" style="background-image:url('img/bkg_output_01.jpg');">
 
                 <div class="position-absolute" style="top: 50%; transform: translateY(-50%); left: 30px; right: 30px; color: #fff; font-size: 60px; font-weight: bold; text-align: center; text-transform: uppercase;">Science + Art</div>
@@ -184,7 +235,7 @@
       <div class="container text-center padding-v-30">
         <a href="" class="btn btn-default">Back</a>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        <a href="" class="btn btn-danger -js-outpptx" data-slides="#slide-output-ipi">Export</a>
+        <a href="" class="btn btn-danger -js-outpptx" data-pptx="#slide-output-ipi">Export</a>
       </div>
     </div>
   </div>

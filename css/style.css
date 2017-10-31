@@ -68,6 +68,8 @@ body
   border-color: #b7b7b7; 
   border-width: 1px;
   width: 100%;
+  margin-left: auto;
+  margin-right: auto;
   padding-top: 56.25%;
   position: relative;
 }
