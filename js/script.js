@@ -33,6 +33,20 @@ $.fn.outPPTx = function (options) {
     return timeNow.getFullYear () + "" + ((month < 10) ? "0" : "" + month) + ((day < 10) ? "0" : "" + day) + ((hour < 10) ? "0" : "" + hour) + ((minute < 10) ? "0" : "" + minute) + ((second < 10) ? "0" : "" + second);
   }
 
+  function rgb2hex (rgba)
+  {
+    hex = rgba.match (/^rgba?[\s+]?\([\s+]?(\d+)[\s+]?,[\s+]?(\d+)[\s+]?,[\s+]?(\d+)[\s]?[,\s]?(\d+)?\)/i);
+
+    if (!hex || hex.length < 4) { return rgba; }
+    if (hex[4] && hex[4] == '0') { return ""; }
+
+    var r = ("0" + parseInt (hex[1], 10).toString (16)).slice (-2);
+    var g = ("0" + parseInt (hex[2], 10).toString (16)).slice (-2);
+    var b = ("0" + parseInt (hex[3], 10).toString (16)).slice (-2);
+
+    return r + g + b;
+  }
+
   function parse_masters ()
   {
     $(masters).each (function (index, item) {
@@ -70,25 +84,101 @@ $.fn.outPPTx = function (options) {
     }
   }
 
-  function slide_add_image (element)
-  {
-    var pos = $(element).position ();
-    var config = {};
-    config.path = $(element).attr ('src');
-    config.x = pos.left * rx;
-    config.y = pos.top * ry;
-    config.w = $(element).width () * rx;
-    config.h = $(element).height () * ry;
-//generate_pptx = false;
-// console.log (config); 
-    slide.addImage (config);
-  }
-
   function refresh_ratio ()
   {
     var bound = $(slide_element)[0].getBoundingClientRect();
     rx = settings.layout_width / bound.width;
     ry = settings.layout_height / bound.height;
+  }
+
+  function element_get_xywh (element)
+  {
+    var pos = $(element).position ();
+    pos.left = pos.left * rx;
+    pos.top = pos.top * ry;
+    pos.width = $(element).outerWidth () * rx;
+    pos.height = $(element).outerHeight () * ry;
+
+    return pos;
+  }
+
+  function font_px_to_pt (input)
+  {
+    return Math.floor (parseFloat (input) * 72 / 96);
+  }
+
+  function slide_add_image (element)
+  {
+    var pos = element_get_xywh (element);
+
+    var config = {
+      path: $(element).attr ('src'),
+      x: pos.left,
+      y: pos.top,
+      w: pos.width,
+      h: pos.height,
+    };
+
+    slide.addImage (config);
+  }
+
+  function slide_add_text (element)
+  {
+    var pos = element_get_xywh (element);
+
+    var text = $(element).text ();
+    var styles = $(element).css (['backgroundColor', 'color', 'fontSize', 'fontStyle', 'textTransform', 'textAlign']);
+    styles.fontSize = font_px_to_pt (styles.fontSize);
+    if (styles.textTransform == "uppercase") { text = text.toUpperCase (); }
+    if (styles.backgroundColor == "rgba(0, 0, 0, 0)") { styles.backgroundColor = ''; }
+
+    var config = {
+      x: pos.left,
+      y: pos.top,
+      w: pos.width,
+      h: pos.height,
+      align: styles.textAlign,
+      font_face: $(element).attr ('data-pptx-fontface'),
+      font_size: styles.fontSize,
+      color: rgb2hex (styles.color).replace ("#", ""),
+      fill: rgb2hex (styles.backgroundColor).replace ("#", ""),
+    };
+
+    slide.addText (text, config);
+  }
+
+  function slide_add_slidenum (element)
+  {
+    var pos = element_get_xywh (element);
+
+    var styles = $(element).css (['color', 'fontSize']);
+    styles.fontSize = font_px_to_pt (styles.fontSize);
+
+    var config = {
+      x: pos.left,
+      y: pos.top,
+      fontFace: $(element).attr ('data-pptx-fontface'),
+      fontSize: styles.fontSize,
+      color: rgb2hex (styles.color).replace ("#", ""),
+    };
+
+    slide.slideNumber (config);
+  }
+
+  function slide_add_shape_rectangle (element)
+  {
+    var pos = element_get_xywh (element);
+    var styles = $(element).css ([ 'backgroundColor', 'borderColor', 'borderStyle', 'borderWidth', ]);
+
+    var config = {
+      x: pos.left,
+      y: pos.top,
+      w: pos.width,
+      h: pos.height,
+      fill: { type: 'solid', color: rgb2hex (styles.backgroundColor).replace ("#", ""), },
+    };
+
+    slide.addShape (pptx.shapes.RECTANGLE, config);
   }
 
   function parse_slides ()
@@ -99,11 +189,10 @@ $.fn.outPPTx = function (options) {
       refresh_ratio ();
 
       $(slide_element).children ().each (function (childindex, childitem) {
-// console.log ($(childitem).is ("img"));
-        if ($(childitem).is ("img"))
-        {
-          slide_add_image (childitem);
-        }
+        if ($(childitem).hasClass ("pptx-img")) { slide_add_image (childitem); }
+        if ($(childitem).hasClass ("pptx-text"))  { slide_add_text (childitem); }
+        if ($(childitem).hasClass ("pptx-slidenum")) { slide_add_slidenum (childitem); }
+        if ($(childitem).hasClass ("pptx-shape-rectangle")) { slide_add_shape_rectangle (childitem); }
       });
     });
   }

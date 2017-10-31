@@ -23,6 +23,7 @@
 <script type="text/javascript" src="libs/jquery.min.js"></script>
 <script type="text/javascript" src="libs/jszip.min.js"></script>
 <script type="text/javascript" src="dist/pptxgen.js"></script>
+<script type="text/javascript" src="dist/pptxgen.shapes.js"></script>
 <script type="text/javascript" src="dist/pptxgen.bundle.js"></script>
 <script type="text/javascript" src="js/generate_uuid.js"></script>
 </head>
@@ -56,6 +57,8 @@
             data-pptx-filename="pptx_ipi_"
           >
 
+            <!-- masters -->
+
             <div 
               class="slide-master"
               data-pptx-title="title_bkg"
@@ -86,12 +89,14 @@
               data-pptx-bkgd-path="img/bkg_output_01.jpg"
             ></div>
 
+            <!-- slides -->
+
             <div 
               class="slide-item"
               data-pptx-master="title_bkg"
             >
               <div class="content bkg-img" style="background-image:url('img/bkg_output_02.jpg');">
-                <img class="position-absolute" src="img/logo_um_largecropped.png" style="bottom: 0; right: 0; width: 40%; height: auto;">
+                <img class="position-absolute pptx-img" src="img/logo_um_largecropped.png" style="bottom: 0; right: 0; width: 40%; height: auto;">
               </div>
             </div>
 
@@ -101,37 +106,36 @@
             >
               <div class="content bkg-img" style="background-image:url('img/bkg_output_05.jpg');">
 
-                <img class="position-absolute" src="img/logo_um_white.png" style="top: 25px; right: 30px; width: 30px; height: auto;">
+                <img class="position-absolute pptx-img" src="img/logo_um_white.png" style="top: 25px; right: 30px; width: 30px; height: auto;">
 
-                <div class="position-absolute" style="left: 50px; top: 80px; text-transform: uppercase; color: #fff; font-weight: 200; font-size: 48px;">Better</div>
-                <div class="position-absolute" style="left: 50px; top: 150px; text-transform: uppercase; padding-left: 10px; padding-right: 10px; background-color: #fff; font-weight: 900; color: #ed1c24; font-size: 60px;">Science</div>
-                <div class="position-absolute" style="left: 50px; top: 250px; text-transform: uppercase; padding-left: 10px; padding-right: 10px; background-color: #fff; font-weight: 900; color: #ed1c24; font-size: 60px;">Art</div>
-                <div class="position-absolute" style="left: 50px; top: 350px; text-transform: uppercase; padding-left: 10px; padding-right: 10px; background-color: #fff; font-weight: 900; color: #ed1c24; font-size: 60px;">Outcomes</div>
+                <p contenteditable data-pptx-fontface="Gotham Book" class="position-absolute pptx-text" style="left: 40px; top: 75px; text-transform: uppercase; color: #fff; font-weight: 200; font-size: 36pt;">Better</p>
+
+                <p contenteditable data-pptx-fontface="Gotham Black" class="position-absolute pptx-text" style="left: 40px; top: 140px; text-transform: uppercase; background-color: #fff; font-weight: 900; color: #ed1c24; font-size: 45pt;">Science</p>
+                <p contenteditable data-pptx-fontface="Gotham Black" class="position-absolute pptx-text" style="left: 40px; top: 230px; text-transform: uppercase; background-color: #fff; font-weight: 900; color: #ed1c24; font-size: 45pt;">Art</p>
+                <p contenteditable data-pptx-fontface="Gotham Black" class="position-absolute pptx-text" style="left: 40px; top: 320px; text-transform: uppercase; background-color: #fff; font-weight: 900; color: #ed1c24; font-size: 45pt;">Outcomes</p>
 
               </div>
             </div>
 
             <div class="slide-item">
               <div class="content">
-                <img class="position-absolute" src="img/logo_ipi_blacktxt.png" style="top: 0; right: 0; width: 150px; height: auto;">
-                <div class="position-absolute" style="top: 15px; left: 30px; font-size: 18px; font-weight: 200; text-transform: uppercase;">Influencer Power Index (IPI)</div>
-                <div class="position-absolute" style="top: 35px; left: 30px; font-size: 28px; font-weight: 900; text-transform: uppercase;">How to Find the Right Influencer</div>
+                <img class="position-absolute pptx-img" src="img/logo_ipi_blacktxt.png" style="top: 0; right: 0; width: 150px; height: auto;">
+                <p contenteditable data-pptx-fontface="Gotham Book"  class="position-absolute pptx-text" style="top: 10px; left: 20px; font-size: 14pt; font-weight: 200; text-transform: uppercase;">Influencer Power Index (IPI)</p>
+                <p contenteditable data-pptx-fontface="Gotham Black" class="position-absolute pptx-text" style="top: 30px; left: 20px; font-size: 21pt; font-weight: 900; text-transform: uppercase;">How to Find the Right Influencer</p>
 
-                <div class="position-absolute" style="background-color: #8f292d; bottom: 0; left: 0; right: 0; height: 36px;">
-                  <div class="position-absolute" style="top: 12px; left: 15px; color: #fff; font-size: 10px;">3</div>
-                </div>
+                <div class="position-absolute pptx-shape-rectangle" style="background-color: #8f292d; bottom: 0; left: 0; right: 0; height: 36px;"></div>
+                <div class="position-absolute pptx-slidenum" data-pptx-fontface="Gotham Book" style="top: 510px; left: 5px; color: #fff; font-size: 8pt;">3</div>
               </div>
             </div>
 
             <div class="slide-item">
               <div class="content">
-                <img class="position-absolute" src="img/logo_ipi_blacktxt.png" style="top: 0; right: 0; width: 150px; height: auto;">
+                <img class="position-absolute pptx-img" src="img/logo_ipi_blacktxt.png" style="top: 0; right: 0; width: 150px; height: auto;">
 
-                <div class="position-absolute" style="top: 15px; left: 30px; font-size: 28px; font-weight: 900; text-transform: uppercase;">Influencer Power Index</div>
+                <p contenteditable data-pptx-fontface="Gotham Black" class="position-absolute pptx-text" style="top: 10px; left: 20px; font-size: 21pt; font-weight: 900; text-transform: uppercase;">Influencer Power Index</p>
 
-                <div class="position-absolute" style="background-color: #8f292d; bottom: 0; left: 0; right: 0; height: 36px;">
-                  <div class="position-absolute" style="top: 12px; left: 15px; color: #fff; font-size: 10px;">4</div>
-                </div>
+                <div class="position-absolute pptx-shape-rectangle" style="background-color: #8f292d; bottom: 0; left: 0; right: 0; height: 36px;"></div>
+                <div class="position-absolute pptx-slidenum" data-pptx-fontface="Gotham Book" style="top: 510px; left: 5px; color: #fff; font-size: 8pt;">4</div>
               </div>
             </div>
 
@@ -141,7 +145,7 @@
             >
               <div class="content bkg-img" style="background-image:url('img/bkg_output_07.jpg');">
 
-                <div class="position-absolute" style="top: 50%; transform: translateY(-50%); left: 30px; right: 30px; color: #fff; font-size: 72px; font-weight: bold; text-align: center; text-transform: uppercase;">Influencer Analysis</div>
+                <p contenteditable data-pptx-fontface="Gotham Bold" class="position-absolute pptx-text" style="top: 50%; transform: translateY(-50%); left: 20px; right: 30px; color: #fff; font-size: 48pt; font-weight: bold; text-align: center; text-transform: uppercase;">Influencer Analysis</p>
 
               </div>
             </div>
@@ -152,7 +156,7 @@
             >
               <div class="content bkg-img" style="background-image:url('img/bkg_output_02_bnw.jpg');">
 
-                <div class="position-absolute" style="top: 40px; background-color: #ed1c24; left: 80px; right: 80px; color: #fff; font-size: 21px; font-weight: bold; text-align: center; text-transform: uppercase;">Influencer Selection &amp; Methodology</div>
+                <p contenteditable data-pptx-fontface="Gotham Bold" class="position-absolute pptx-text" style="top: 30px; background-color: #ed1c24; left: 80px; right: 80px; color: #fff; font-size: 16pt; font-weight: bold; text-align: center; text-transform: uppercase;">Influencer Selection &amp; Methodology</p>
 
               </div>
             </div>
@@ -160,20 +164,16 @@
             <div class="slide-item">
               <div class="content">
 
-                <div class="position-absolute" style="bottom: 0; left: 0; right: 0; height: 36px;">
-                  <div class="position-absolute" style="top: 12px; left: 15px; color: #b7b7b7; font-size: 10px;">7</div>
-                </div>
+                <div class="position-absolute pptx-slidenum" data-pptx-fontface="Gotham Book" style="top: 510px; left: 5px; color: #b7b7b7; font-size: 8pt;">7</div>
               </div>
             </div>
 
             <div class="slide-item">
               <div class="content">
 
-                <div class="position-absolute" style="top: 15px; left: 30px; font-size: 28px; font-weight: 900; text-transform: uppercase;">IBM Watson</div>
+                <p contenteditable data-pptx-fontface="Gotham Black" class="position-absolute pptx-text" style="top: 10px; left: 20px; font-size: 21pt; font-weight: 900; text-transform: uppercase;">IBM Watson</p>
 
-                <div class="position-absolute" style="bottom: 0; left: 0; right: 0; height: 36px;">
-                  <div class="position-absolute" style="top: 12px; left: 15px; color: #b7b7b7; font-size: 10px;">8</div>
-                </div>
+                <div class="position-absolute pptx-slidenum" data-pptx-fontface="Gotham Book" style="top: 510px; left: 5px; color: #b7b7b7; font-size: 8pt;">8</div>
               </div>
             </div>
 
@@ -183,44 +183,41 @@
             >
               <div class="content bkg-img" style="background-image:url('img/bkg_output_01.jpg');">
 
-                <div class="position-absolute" style="top: 50%; transform: translateY(-50%); left: 30px; right: 30px; color: #fff; font-size: 60px; font-weight: bold; text-align: center; text-transform: uppercase;">Science + Art</div>
+                <p contenteditable data-pptx-fontface="Gotham Black" class="position-absolute pptx-text" style="top: 50%; transform: translateY(-50%); left: 20px; right: 30px; color: #fff; font-size: 45pt; font-weight: bold; text-align: center; text-transform: uppercase;">Science + Art</p>
 
               </div>
             </div>
 
             <div class="slide-item">
               <div class="content">
-                <img class="position-absolute" src="img/logo_ipi_blacktxt.png" style="top: 0; right: 0; width: 150px; height: auto;">
+                <img class="position-absolute pptx-img" src="img/logo_ipi_blacktxt.png" style="top: 0; right: 0; width: 150px; height: auto;">
 
-                <div class="position-absolute" style="top: 15px; left: 30px; font-size: 28px; font-weight: 900; text-transform: uppercase;">Contextual Information</div>
+                <p contenteditable data-pptx-fontface="Gotham Black" class="position-absolute pptx-text" style="top: 10px; left: 20px; font-size: 21pt; font-weight: 900; text-transform: uppercase;">Contextual Information</p>
 
-                <div class="position-absolute" style="background-color: #8f292d; bottom: 0; left: 0; right: 0; height: 36px;">
-                  <div class="position-absolute" style="top: 12px; left: 15px; color: #fff; font-size: 10px;">10</div>
-                </div>
+                <div class="position-absolute pptx-shape-rectangle" style="background-color: #8f292d; bottom: 0; left: 0; right: 0; height: 36px;"></div>
+                <div class="position-absolute pptx-slidenum" data-pptx-fontface="Gotham Book" style="top: 510px; left: 5px; color: #fff; font-size: 8pt;">10</div>
               </div>
             </div>
 
             <div class="slide-item">
               <div class="content">
-                <img class="position-absolute" src="img/logo_ipi_blacktxt.png" style="top: 0; right: 0; width: 150px; height: auto;">
+                <img class="position-absolute pptx-img" src="img/logo_ipi_blacktxt.png" style="top: 0; right: 0; width: 150px; height: auto;">
 
-                <div class="position-absolute" style="top: 15px; left: 30px; font-size: 28px; font-weight: 900; text-transform: uppercase;">Contextual Information</div>
+                <p contenteditable data-pptx-fontface="Gotham Black" class="position-absolute pptx-text" style="top: 10px; left: 20px; font-size: 21pt; font-weight: 900; text-transform: uppercase;">Contextual Information</p>
 
-                <div class="position-absolute" style="background-color: #8f292d; bottom: 0; left: 0; right: 0; height: 36px;">
-                  <div class="position-absolute" style="top: 12px; left: 15px; color: #fff; font-size: 10px;">11</div>
-                </div>
+                <div class="position-absolute pptx-shape-rectangle" style="background-color: #8f292d; bottom: 0; left: 0; right: 0; height: 36px;"></div>
+                <div class="position-absolute pptx-slidenum" data-pptx-fontface="Gotham Book" style="top: 510px; left: 5px; color: #fff; font-size: 8pt;">11</div>
               </div>
             </div>
 
             <div class="slide-item">
               <div class="content">
-                <img class="position-absolute" src="img/logo_ipi_blacktxt.png" style="top: 0; right: 0; width: 150px; height: auto;">
+                <img class="position-absolute pptx-img" src="img/logo_ipi_blacktxt.png" style="top: 0; right: 0; width: 150px; height: auto;">
 
-                <div class="position-absolute" style="top: 15px; left: 30px; font-size: 28px; font-weight: 900; text-transform: uppercase;">Final Analysis &amp; Recommendation</div>
+                <p contenteditable data-pptx-fontface="Gotham Black" class="position-absolute pptx-text" style="top: 10px; left: 20px; font-size: 21pt; font-weight: 900; text-transform: uppercase;">Final Analysis &amp; Recommendation</p>
 
-                <div class="position-absolute" style="background-color: #8f292d; bottom: 0; left: 0; right: 0; height: 36px;">
-                  <div class="position-absolute" style="top: 12px; left: 15px; color: #fff; font-size: 10px;">12</div>
-                </div>
+                <div class="position-absolute pptx-shape-rectangle" style="background-color: #8f292d; bottom: 0; left: 0; right: 0; height: 36px;"></div>
+                <div class="position-absolute pptx-slidenum" data-pptx-fontface="Gotham Book" style="top: 510px; left: 5px; color: #fff; font-size: 8pt;">12</div>
               </div>
             </div>
 
