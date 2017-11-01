@@ -54,6 +54,20 @@ body
 
 .bkg-img { background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; }
 
+.btn-umred
+{
+  background-color: #ed1c24;
+  color: #fff;
+}
+
+.btn-umred:hover,
+.btn-umred:focus,
+.btn-umred:active
+{
+  background-color: #8f292d;
+  color: #fff;
+}
+
 .wrapper-slide
 {
   padding-top: 40px;

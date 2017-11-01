@@ -122,10 +122,52 @@ $.fn.outPPTx = function (options) {
     slide.addImage (config);
   }
 
-  function trim_bulletext (text)
+  function format_bulletext (html)
   {
-    var trimpatt = /([ ]{2,})/g
-    return text.replace (trimpatt, '').trim ();
+    var spacepatt = /(\s){2,}/g;
+    var tagpatt = /(<li>)|(<ul>)/g;
+    var doubletagpatt = /(<\/\w+>)(<\/\w+>)/g;
+    var startag = /<(\/?\w+)>/;
+    var striptag = /<\/?[^>]+(>|$)/g;
+    var indent = 0;
+    var retarr = [];
+
+    html = html.replace (spacepatt, '').replace (tagpatt, '\n$1$2').replace (doubletagpatt, '$1\n$2').split ('\n');
+
+    $.each (html, function (index, item) {
+      if (item.length > 0)
+      {
+        var tag = startag.exec (item);
+        if (tag && tag[1])
+        {
+          switch (tag[1])
+          {
+            case 'li':
+              retarr.push ({
+                text: item.replace (striptag, ''),
+                options: {
+                  bullet: true,
+                  indentLevel: indent,
+                },
+              });
+              break;
+
+            case 'ul':
+              indent++;
+              break;
+
+            case '/ul':
+              indent--;
+              break;
+
+            default:
+              break;
+          }
+        }
+      }
+    });
+
+    return retarr;
   }
 
   function slide_add_text (element)
@@ -152,10 +194,9 @@ $.fn.outPPTx = function (options) {
 
     if ($(element).hasClass ("bullet"))
     {
-      text = trim_bulletext (text);
-      config.bullet = true;
+      text = format_bulletext ($(element).html ());
     }
-//console.log (text); generate_pptx = false;
+
     slide.addText (text, config);
   }
 
