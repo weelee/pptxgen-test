@@ -122,6 +122,12 @@ $.fn.outPPTx = function (options) {
     slide.addImage (config);
   }
 
+  function trim_bulletext (text)
+  {
+    var trimpatt = /([ ]{2,})/g
+    return text.replace (trimpatt, '').trim ();
+  }
+
   function slide_add_text (element)
   {
     var pos = element_get_xywh (element);
@@ -144,6 +150,12 @@ $.fn.outPPTx = function (options) {
       fill: rgb2hex (styles.backgroundColor).replace ("#", ""),
     };
 
+    if ($(element).hasClass ("bullet"))
+    {
+      text = trim_bulletext (text);
+      config.bullet = true;
+    }
+//console.log (text); generate_pptx = false;
     slide.addText (text, config);
   }
 

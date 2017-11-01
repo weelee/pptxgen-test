@@ -95,8 +95,18 @@ body
   padding-top: 5px;
   padding-right: 10px;
   padding-bottom: 5px;
+  line-height: 1em;
+}
+
+.pptx-text:not(.bullet),
+.pptx-slidenum
+{
   padding-left: 10px;
-  line-height: 1.2em;
+}
+
+.multiline
+{
+  line-height: 1.333em;
 }
 
 [contenteditable]
@@ -110,4 +120,9 @@ body
 [contenteditable]:hover
 {
   border-color: rgb(213,43,30);
+}
+
+.border-light[contenteditable]:hover
+{
+  border-color: rgb(255,255,255);
 }
